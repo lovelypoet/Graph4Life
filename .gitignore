@@ -10,3 +10,6 @@ data/quiz_cache.json
 .venv/
 .pytest_cache/
 *.egg-info/
+
+# Video demo gốc dung lượng lớn — dùng docs/demo.mp4 (bản nén) trong repo
+/video.mp4

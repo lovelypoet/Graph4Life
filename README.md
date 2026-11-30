@@ -1,358 +1,385 @@
-# Graph4life — Batch 04 · Lớp 3A
+<div align="center">
 
-**SPEC → Prototype → Demo.** Đây không phải cuộc thi code — đây là cuộc thi **tư duy sản phẩm AI**.
+# 🧠 Graph4Life
 
-## 👥 Thành viên nhóm & Phân công vai trò
+### Lesson Studio — biến bài giảng thành bản đồ tri thức sống
 
-**Lớp:** 3A · **Phòng:** E402 · **Cụm:** ____ · **Track:** ____
+**Slide / Video ⇄ Knowledge Graph ⇄ Grounded Quiz ⇄ Adaptive Learning**
 
-| Họ và Tên | Mã Học Viên | Vai trò chính | Phần việc đảm nhiệm trong dự án |
-|---|---|---|---|
-| Nguyễn Đức Anh | 2A202602508 | Leader | Điều phối dự án; phụ trách AI & Knowledge Graph: Concept Extraction, Relationship Extraction, Knowledge Graph, Source Grounding, Grounded Quiz, prompt, Golden Set và AI Evaluation. |
-| Nguyễn Như Tài | 2A202602976 | Backend dev | Phụ trách Data/Backend: document ingestion, chunking, source metadata, database, API, lưu trữ Knowledge Graph và Concept ↔ Slide/Timestamp mapping. |
-| Lò Văn Long | 2A202602541 | Frontend dev | Phụ trách Lesson Studio UI, Slide/Video Viewer, Knowledge Graph visualization, đồng bộ Slide/Video ⇄ Graph, Citation, Quiz và Lecturer Review UI. |
-| Nguyễn Công Vinh | 2A202602519 | Fullstack dev | Phụ trách tích hợp Frontend–Backend, Concept Mastery, prerequisite-based recommendation, Adaptive Learning và integration/end-to-end testing.|
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Tests](https://img.shields.io/badge/tests-24%20passed-brightgreen)](#-kiểm-thử--đánh-giá)
+[![Status](https://img.shields.io/badge/status-working%20prototype-orange)](#-trạng-thái-dự-án)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> Nhóm copy nguyên file README này về repo của mình, rồi điền bảng trên. Cột **Phần việc đảm nhiệm** ghi càng cụ thể càng tốt.
+[🎬 Xem demo](#-demo) · [🚀 Chạy thử](#-quick-start) · [🧩 Kiến trúc](#-kiến-trúc-hệ-thống) · [📊 Kết quả](#-kiểm-thử--đánh-giá) · [📄 AI Spec](spec.md)
 
-- Thời lượng: **47,5 giờ** từ phát đề đến thuyết trình (ca 3A) — LAB 5 (phát đề + build) · LEC 6 (tiếp tục build theo ca) · LAB 6 (vòng thi)
-- Nhóm: **3-4 người** · thi theo phòng (E403 / E402), chia cụm rồi chung kết phòng — xem *Thể thức thi*
-- **Chia cụm theo bàn**, không cần chung đề tài. Chủ đề tự chọn trong khuôn khổ đề bài
-- Nhóm nhỏ thì **chọn lát cắt nhỏ**, và phải có **khảo sát nỗi đau thật** — đây là chỗ ăn điểm nặng nhất
+</div>
 
-## Bắt đầu từ đâu?
+---
 
-1. Đọc **`01-challenge-brief.md`** để hiểu khung chung và 5 tiêu chí, rồi **`tracks/README.md`** để chọn track và đề.
-2. Mở **`02-guide.md`** — hướng dẫn từng giai đoạn, đứng ở đâu đọc mục đó.
-3. Viết spec theo **`03-ai-spec-template.md`** — deliverable trung tâm của cả sự kiện.
-4. Đọc **`04-rubric.md`** ngay từ đầu — biết trước bài được chấm theo tiêu chí nào.
+## 🎬 Demo
 
-| File / thư mục | Nội dung |
+<p align="center">
+  <img src="docs/demo-preview.gif" alt="Graph4Life — Video đồng bộ với Knowledge Graph theo thời gian thực" width="900" />
+</p>
+
+<p align="center">
+  <b>Video bài giảng chạy tới đâu → concept tương ứng trên Knowledge Graph sáng tới đó.</b><br/>
+  Click một node trên graph → video tự seek về đúng timestamp chứa kiến thức đó.
+</p>
+
+▶️ **[Xem video demo đầy đủ (49 giây, có tiếng)](docs/demo.mp4)**
+
+> Bản nén nhẹ dùng cho README nằm ở [`docs/demo.mp4`](docs/demo.mp4), ảnh động preview ở [`docs/demo-preview.gif`](docs/demo-preview.gif). File `video.mp4` gốc (~58 MB) chỉ giữ ở máy local và không commit lên Git.
+
+---
+
+## 🎯 Bài toán
+
+Tài liệu học tập được trình bày **tuyến tính** theo slide hoặc timeline video. Hệ quả:
+
+| Phía giảng viên | Phía học viên |
 |---|---|
-| `01-challenge-brief.md` | Đề bài: bảng 5 track · lát cắt · ràng buộc chung · 5 tiêu chí nghiệm thu |
-| `02-guide.md` | Hướng dẫn 5 giai đoạn: khám phá → spec → build → đo & validate → demo |
-| `03-ai-spec-template.md` | Template AI Spec (nộp tại **hạn chốt spec** — xem Lịch) |
-| `04-rubric.md` | Rubric 100 điểm (25 nộp checkpoint + 67 chấm bài + 8 điểm R6) + checklist xác minh 6 mốc |
-| `tracks/` | **5 track**, mỗi đề cùng một khung mục: A VLearn Tutor · B Trợ lý Discord · C Lesson Studio · D Học tập thích ứng & tương tác · E Làn mở (trong phạm vi AI20k) — bắt đầu từ `tracks/README.md` |
-| `data/` | Dữ liệu thật đã ẩn danh: `vlearn-pack/` (chatlog VLearn tutor + 6 transcript bài giảng + 2 bộ slide bản hackathon) và **`discord-pack/` (tin nhắn Discord khoá 4 + bản tin bot)** — dùng để tìm bằng chứng và xây golden set. **Đọc `data/README.md` trước** |
-| `further-reading/` | Tài liệu tham khảo có tóm lược tiếng Việt: **Mom Test** (phỏng vấn), **PAIR Guidebook** (Google, 6 chương), **HAX Toolkit** (Microsoft, 18 nguyên tắc), **JTBD Playbook** + worksheet — bắt đầu từ `further-reading/README.md` |
+| Mất công xác định concept chính, quan hệ giữa chúng và nguồn gốc từng kiến thức | Không thấy mối liên hệ giữa các kiến thức |
+| Soạn quiz thủ công, khó đảm bảo bám sát tài liệu | Làm sai quiz nhưng không biết mình hổng kiến thức nền nào |
+| Khó kiểm chứng nội dung AI sinh ra có đúng nguồn | Khó tìm lại đúng slide / đoạn video cần ôn |
 
-## Lịch — 6 checkpoint (ca 3A · 47,5 giờ)
+**Graph4Life giải quyết cả ba pain này bằng một semantic layer trung tâm: Knowledge Graph.**
 
-| Mốc | Cần hoàn thành | Hạn (ca 3A) |
+Khảo sát ban đầu của nhóm: **8/9 học viên** gặp khó khăn khi xác định quan hệ giữa kiến thức; **7/8 câu trả lời hợp lệ** chọn *“khó kiểm chứng đáp án/kiến thức xuất phát từ nguồn nào”* là pain nổi bật; **2/2 giảng viên** được phỏng vấn xác nhận nhu cầu. Chi tiết: [`spec.md` §1](spec.md).
+
+---
+
+## ✨ Tính năng chính
+
+| Tính năng | Mô tả |
+|---|---|
+| 📥 **Đa nguồn đầu vào** | Upload `.pdf` / `.pptx` / `.docx`, dán link tài liệu, hoặc link YouTube. Video được bóc transcript kèm timestamp. |
+| 🧩 **Concept & Relationship Extraction** | Trích xuất khái niệm học thuật, chuẩn hoá/khử trùng lặp, xây quan hệ `prerequisite_of`, `part_of`, `leads_to`, `contrast`. |
+| 🔄 **Đồng bộ hai chiều Video ⇄ Graph** | Video/slide chạy → node đang học được highlight. Click node → viewer nhảy đúng slide/timestamp. |
+| 🔍 **Source Grounding** | Mỗi concept và quiz giữ citation về đúng slide, page hoặc `start_time`/`end_time` của video. |
+| 🧠 **Grounded Quiz 3 nhánh** | `GENERATE_QUIZ` khi đủ evidence · `DISAMBIGUATE` khi mơ hồ · `REFUSE_UNGROUNDED` khi tài liệu không hỗ trợ. Không bịa kiến thức ngoài nguồn. |
+| 🛡️ **Deterministic Validator** | Kiểm tra citation, distractor, đáp án đúng và grounding trước khi trả quiz về UI. |
+| 👩‍🏫 **Lecturer Review** | Giảng viên Approve / Edit / Reject nội dung AI trước khi publish (human-in-the-loop). |
+| 📈 **Adaptive Learning** | Quiz → Concept Mastery → phát hiện concept yếu → BFS tìm prerequisite → gợi ý đúng slide/timestamp cần ôn. |
+
+**Nguyên tắc cốt lõi:**
+
+> AI biết mình đang dạy kiến thức nào, kiến thức đó đến từ đâu, và học viên đang thiếu phần nào.
+
+---
+
+## 🧩 Kiến trúc hệ thống
+
+```mermaid
+flowchart LR
+    A["PDF / PPTX / DOCX\nYouTube / Slide link"] --> B["Ingestion\n& Chunking"]
+    B --> C["Concept\nExtraction"]
+    C --> D["Normalize\n& Deduplicate"]
+    D --> E["Relationship\nExtraction"]
+    E --> F[("Knowledge\nGraph")]
+    B --> G["Source\nGrounding"]
+    F --> G
+    G --> H{"Quiz\nDecision"}
+    H -->|đủ evidence| I["GENERATE_QUIZ\n+ citation"]
+    H -->|evidence mơ hồ| J["DISAMBIGUATE"]
+    H -->|không có evidence| K["REFUSE_UNGROUNDED"]
+    F <--> L["Slide / Video\n⇄ Graph"]
+    I --> M["Lecturer Review\nApprove / Edit / Reject"]
+    I --> N["Concept\nMastery"]
+    N --> O["Prerequisite\nRecommendation"]
+    O --> L
+```
+
+### Luồng end-to-end
+
+```text
+Tài liệu bài giảng
+      ↓
+Structured Chunks  (slide / page / timestamp)
+      ↓
+Concept Extraction → Normalization → Relationship Extraction
+      ↓
+Knowledge Graph  ──────────────┐
+      ↓                        │
+Source Mapping                 │
+      ↓                        │
+Slide / Video ⇄ Graph  ←───────┘
+      ↓
+Grounded Quiz (GENERATE / DISAMBIGUATE / REFUSE)
+      ↓
+Lecturer Review → Publish
+      ↓
+Student Answer → Concept Mastery → Weak Prerequisite
+      ↓
+Recommended Slide / Timestamp
+```
+
+---
+
+## 🛠️ Tech stack
+
+| Lớp | Công nghệ |
+|---|---|
+| **Backend** | Python 3.12 · FastAPI · Pydantic · Uvicorn |
+| **AI / Graph** | Gemini API · prompt + grounded generation · deterministic validation · JSON Knowledge Graph |
+| **Ingestion** | `pypdf` · `python-pptx` · `python-docx` · `youtube-transcript-api` · `faster-whisper` (ASR local, optional) |
+| **Frontend** | HTML/CSS/JavaScript thuần · SVG Knowledge Graph · YouTube IFrame API · PDF viewer |
+| **Testing** | `pytest` · synthetic Golden Set 26 cases · backend/E2E evaluation scripts |
+
+---
+
+## 🚀 Quick start
+
+### 1. Cài đặt
+
+```powershell
+git clone https://github.com/lovelypoet/Graph4Life.git
+cd Graph4Life
+
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 2. Cấu hình API key
+
+```powershell
+Copy-Item .env.example .env
+# Mở .env và điền GEMINI_API_KEY
+```
+
+```dotenv
+GEMINI_API_KEY=your_key_here
+QUIZ_LLM_PROVIDER=gemini
+QUIZ_MODEL=gemini-3.6-flash
+QUIZ_EVIDENCE_TOP_K=3
+QUIZ_EVIDENCE_MAX_CHARS=6000
+QUIZ_LLM_TIMEOUT_SECONDS=30
+```
+
+### 3. Chạy backend
+
+```powershell
+uvicorn main:app --reload --port 8000
+```
+
+- API: <http://127.0.0.1:8000>
+- Swagger UI: <http://127.0.0.1:8000/docs>
+- Annotation tool: <http://127.0.0.1:8000/annotation>
+
+### 4. Chạy frontend
+
+```powershell
+# Terminal khác, tại thư mục gốc repo
+python -m http.server 5500
+```
+
+Mở một trong hai giao diện:
+
+| Trang | URL | Nội dung |
 |---|---|---|
-| — | Khai mạc 17:30 · phát đề 18:00 | 16/9 |
-| **CP1** | Canvas 4 ô + đội trưởng + **link repo GitHub công khai** | **19:30** · 16/9 |
-| **CP2** | Cho thấy **luồng hoạt động** — bấm thử được, hoặc sơ đồ luồng | **21:00** · 16/9 |
-| **CP3** | **Video thao tác** 30 giây + **số đo** (thử bao nhiêu, đúng bao nhiêu) | **16:00** · 17/9 |
-| **CP4** | Chốt `spec.md` — **khoá chuẩn "đạt"** · tự khai phần chưa xong | **21:00** · 17/9 |
-| **CP5** | Slide PDF + **video demo dự phòng cho buổi pitch** — nộp cuối | **13:00** · 18/9 |
-| **CP6** | Thuyết trình · không nộp thêm | **17:30** · 18/9 |
+| **Lesson Studio** | <http://localhost:5500/fe/index.html> | Video/Slide ⇄ Knowledge Graph, quiz, mastery |
+| **Guided demo** | <http://localhost:5500/index.html> | Luồng demo có hướng dẫn từng bước |
 
-**CP1 đến CP5 mỗi mốc 5 điểm.** Nộp đúng hạn được đủ, nộp muộn là **0 điểm mốc đó** — không bù được bằng mốc khác.
+> Frontend gọi backend tại `http://127.0.0.1:8000`. Nếu chưa cấu hình Gemini key, giao diện vẫn chạy với dữ liệu mock; quiz generation sẽ trả về quyết định an toàn thay vì bịa nội dung.
 
-## Làm bài lúc nào
+### 5. Chạy test
 
-| | |
-|---|---|
-| **Thời gian tự làm** | Ngoài giờ học, và trong buổi **LEC ngày 17/9** |
-| **Coach hỗ trợ** | Trên lớp và trên Discord |
-| **Buổi LAB 18/9 · 17:30–21:00** | Đây là **vòng thi**, không phải giờ làm bài |
-
-Hai phòng cùng ca dùng chung lịch mốc. Năm link form phát đủ từ đầu — xong mốc nào nộp mốc đó, không phải chờ.
-
-## Giải thích từng mốc
-
-### CP1 · Chốt Canvas + repo
-
-**Để làm gì:** chốt rõ **làm cho ai và giải vấn đề gì** trước khi bắt tay vào code. Bỏ qua bước này thì hay gặp cảnh làm xong mới nhận ra không ai cần đến.
-
-**Nộp:**
-- Canvas điền đủ 4 ô theo mẫu trong `01-challenge-brief.md`
-- Họ tên và **mã học viên của đội trưởng**
-- **Link repo GitHub** đã để công khai
-- **Khai báo willing user** — người sẵn sàng cho nhóm thử sản phẩm ở CP5. Cần ít nhất 2 người, khai từ đây
-
-> **Khai willing user ngay từ CP1, đừng để đến CP5.** Khối R6 ở CP5 yêu cầu có ít nhất 2 willing user đã khai ở mốc này. Đến lúc cần mới đi tìm người thì không kịp.
+```powershell
+pytest -q
+python -m evals.run_eval          # AI evaluation trên synthetic Golden Set
+python -m eval.run_backend_eval   # Backend evaluation
+```
 
 ---
 
-### CP2 · Cho thấy luồng hoạt động
+## 📁 Cấu trúc repo
 
-**Để làm gì:** nhìn được cả luồng từ đầu đến cuối — người dùng bấm gì trước, thấy gì sau, kết thúc ở đâu. Vẽ ra giấy thì phát hiện chỗ hổng trong mười phút; code xong mới thấy thì mất cả buổi sửa.
-
-**Nộp một trong ba thứ, thứ nào cũng được:**
-- **Bản mock bấm được** — Figma, trang tĩnh, Canva, bất cứ thứ gì click qua lại được
-- **Sơ đồ luồng** vẽ tay hay vẽ máy, miễn thấy rõ các bước
-- **Video quay màn hình** đi hết một lượt
-
-**Chưa cần AI chạy thật** — cái đó để CP3. Mốc này để nhẹ, chỉ cần cho thấy nhóm đang đi hướng nào.
+```text
+Graph4Life/
+├── ai/                     # Pipeline AI: extraction, graph, grounding, quiz
+│   ├── extraction/         # Concept + relationship extraction, normalization
+│   ├── graph/              # Graph builder, source mapper, validator
+│   ├── grounding/          # Evidence retrieval & verification
+│   ├── quiz/               # Grounded quiz, decision policy, LLM providers
+│   └── schemas/            # Chunk / concept / graph schemas
+├── adaptive_learning/      # Backend: ingestion, storage, API, mastery, BFS
+├── fe/                     # Lesson Studio UI (Video ⇄ Graph)
+├── index.html              # Guided demo flow
+├── main.py                 # FastAPI entry point
+├── annotation_api.py       # Annotation API cho human review
+├── tests/                  # 24 pytest software tests
+├── evals/                  # AI evaluation framework + báo cáo
+├── eval/                   # Golden set, backend / E2E / slide evaluation
+├── validation/             # Ingestion, quiz, AI & user validation logs
+├── scripts/                # Ingestion, annotation pack, demo scripts
+├── docs/                   # Video demo + preview GIF
+├── spec.md                 # AI Spec: user, impact, thiết kế, rủi ro, quality bar
+├── BE.md                   # Danh sách & contract API backend
+├── TEST_CASE_REPORT.md     # Báo cáo test case
+├── LICENSE                 # MIT License
+└── requirements.txt
+```
 
 ---
 
-### CP3 · Video thao tác + số đo
+## 🔌 API tiêu biểu
 
-**Để làm gì:** biết sản phẩm của mình **đang đúng đến đâu**. Có con số thì mới biết nên sửa chỗ nào tiếp, và lúc pitch cũng có cái để nói thay vì nói suông.
-
-**Nộp hai thứ:**
-
-**1 · Video thao tác — 30 giây, quay màn hình.** Bấm thật trên sản phẩm, thấy AI trả kết quả thật. Không cần dựng, không cần lồng tiếng.
-
-**2 · Số đo — thử bao nhiêu lần, đúng được bao nhiêu.**
-
-Đây là con số cho biết sản phẩm tốt đến đâu. Cách làm:
-
-```
-1. Chuẩn bị một bộ câu thử  — ví dụ 20 câu hỏi người dùng hay hỏi
-2. Cho sản phẩm chạy hết 20 câu đó
-3. Đếm bao nhiêu câu ra kết quả đạt chuẩn nhóm tự đặt
-```
-
-| Chưa đạt | Đạt |
-|---|---|
-| *"Sản phẩm chạy tốt"* | *"Thử 21 câu, 13 câu trả đúng có dẫn nguồn, 8 câu sai hoặc bịa"* |
-| *"Độ chính xác cao"* | *"Thử 30 file, 24 file tóm tắt đúng ý chính, 6 file bỏ sót"* |
-
-**Số xấu vẫn được đủ điểm** — miễn là số thật. 13 trên 21 mà phân tích được vì sao 8 câu kia sai thì ăn điểm cao hơn "chạy tốt" không có gì chứng minh.
-
----
-
-### CP4 · Chốt `spec.md`
-
-**Để làm gì:** chốt **"thế nào là đạt"** trước khi biết kết quả. Đặt chuẩn sau khi đã thấy kết quả thì con số không nói lên điều gì — và người nghe cũng biết vậy.
-
-**Nộp:**
-- Link `spec.md` đã chốt — trong đó nhóm **tự chốt "thế nào là đạt"** cho sản phẩm mình
-- **Tự khai phần nào chưa làm xong**
-
-Sau 21:00 hôm đó **không sửa chuẩn "đạt" được nữa**.
-
-**Khai thiếu không bị trừ điểm.** Giấu mới bị.
-
----
-
-### CP5 · Slide + video dự phòng
-
-**Để làm gì:** đảm bảo buổi pitch chạy được **dù mạng hỏng hay máy chết**. Đây cũng là hạn nộp cuối — sau mốc này không nộp thêm gì.
-
-**Nộp:**
-- **Slide 6 trang, xuất ra PDF** theo `02-guide.md` §5.1. Nộp PDF chứ không nộp link — link hay hỏng quyền đúng lúc cần
-- **Video demo dự phòng** — quay sẵn phần demo. Nếu hôm pitch mạng chết thì BTC chiếu video này và **không trừ điểm**
-
-> **CP3 và CP5 là hai video khác nhau:**
-> **CP3** chứng minh sản phẩm chạy — quay ngắn, quay thô cũng được.
-> **CP5** là bản sao lưu để buổi pitch không chết vì mạng — quay đúng phần định demo trên sân khấu.
-
----
-
-### CP6 · Thuyết trình
-
-**Không nộp gì.** Ngày này chỉ để trình bày.
-
-Giám khảo có thể hỏi **bất kỳ thành viên nào** về phần có tên người đó trong bảng phân công.
-
-## Link nộp
-
-| Mốc | Form nộp |
-|---|---|
-| CP1 | *(cập nhật lúc khai mạc)* |
-| CP2 | *(cập nhật lúc khai mạc)* |
-| CP3 | *(cập nhật lúc khai mạc)* |
-| CP4 | *(cập nhật lúc khai mạc)* |
-| CP5 | *(cập nhật lúc khai mạc)* |
-
-> **Đội trưởng nộp form thay cả nhóm** — một phiếu cho cả nhóm ở mỗi mốc, không phải mỗi thành viên tự nộp.
-> **25 điểm nộp là điểm chung của nhóm**: mọi thành viên cùng được hoặc cùng mất.
-
-> ⚠️ **Cả 5 mốc phải nộp bằng cùng một mã học viên của đội trưởng.**
-> BTC ghép 5 phiếu của nhóm lại với nhau **dựa trên mã học viên người nộp**. Mốc này người A nộp, mốc kia người B nộp thì hệ thống hiểu là hai nhóm khác nhau, và nhóm mất điểm ở những mốc lệch.
->
-> Chọn đội trưởng là người **chắc chắn có mặt và theo được cả năm mốc**. Nếu bất khả kháng phải đổi người nộp, báo coach ngay trong buổi.
-
-Link được công bố tại khai mạc, **ghim trên Discord và đăng trên VLearn** — hai nơi, cùng một bộ link.
-
-## Thể thức thi
-
-- 2 ca × 2 phòng = **4 cuộc thi độc lập**, chấm và trao giải riêng từng phòng; mỗi phòng một tổ giám khảo. **Không thi liên phòng, liên khoá.**
-- **E403** (~230 người): 6 cụm thi, mỗi nhóm **6 phút** ở vòng cụm → 6 đội vào chung kết phòng → **Top 3**.
-- **E402** (~120 người): 5 cụm thi, mỗi nhóm **7 phút** ở vòng cụm → 5 đội vào chung kết phòng → **Top 2**.
-- Giám khảo có thể hỏi **bất kỳ thành viên** — ai cũng phải hiểu bài (vibe-coding rule).
-- Số nhóm mỗi cụm là ước tính; thể lệ chi tiết vòng cụm và chung kết công bố lúc khai mạc.
-
-### Vòng cụm — game đầu tư
-
-Mỗi đội có **100 điểm vốn**, đội trưởng đại diện xem và đầu tư. Đội nhận nhiều vốn nhất cụm đi tiếp vào chung kết phòng.
-
-**Hai luật:** không được đầu tư vào đội mình · **tổng phải đúng 100**, thừa hoặc thiếu là phiếu không được tính.
-
-Chia cho mấy đội là tuỳ — dồn hết vào một đội cũng được. Mẹo: trong lúc xem thì ghi số dự định ra giấy nháp, xem xong cả cụm mới cân đối lại rồi điền form.
-
-### Chung kết phòng
-
-Sau khi chốt danh sách, các đội có **10–15 phút chuẩn bị**. Thứ tự trình bày quay ngẫu nhiên tại chỗ.
-
-Mỗi đội **10 phút**: 7 phút trình bày + 3 phút hỏi đáp.
-
-Cả phòng bình chọn — mỗi người đánh giá từng đội một cách độc lập, không giới hạn số đội được bầu.
-
-## Giải thưởng
-
-**Giải theo phòng — mỗi lớp 5 đội, hai lớp 10 đội:**
-
-| Lớp | E403 | E402 | Tổng |
-|---|---|---|---|
-| 3A | Top 3 | Top 2 | 5 đội |
-| 3B | Top 3 | Top 2 | 5 đội |
-
-**Điểm thưởng cộng vào bài lab ngày 5 và ngày 6, cho mỗi thành viên:**
-
-| Ai được | Cộng |
-|---|---|
-| Giải Nhất của phòng | **+10** |
-| Giải Nhì của phòng | **+5** |
-| Giải Ba — chỉ E403 | **+3** |
-| Vào chung kết nhưng không có giải | **+2** |
-| Đội **đầu tư nhiều điểm nhất và sớm nhất** vào đội giải Nhất | **+2** |
-
-Mỗi phòng E403 có **7 đội** được cộng điểm, E402 có **6 đội** — không chỉ riêng đội vô địch.
-
-Dòng cuối chỉ có **một đội mỗi phòng**: xét điểm đầu tư cao nhất trước, bằng nhau thì lấy đội nộp phiếu sớm hơn theo dấu thời gian của form.
-
-**Giải theo track — 4 giải, chấm chung cả hai lớp:**
-
-- **Track A · VLearn Tutor và Track D · Học tập thích ứng & tương tác:** 2 giải, do team VLearn chọn.
-- **Track C · Lesson Studio:** 2 giải, do team Studio chọn.
-
-Hai team chấm **ngay tại buổi trình bày**. Một đội có thể vừa vào Top phòng vừa nhận giải track. Phần thưởng cụ thể sẽ được công bố sau.
-
-Mỗi mốc cần show gì và được xác minh thế nào: xem bảng trong `04-rubric.md`.
-
-## Nộp bài
-
-### Tạo repo mới — không fork repo đề bài
-
-Nhóm tạo một repo **hoàn toàn mới và trống**. Không fork, không clone repo này rồi push lên.
-
-Lý do: fork mang theo cả thư mục `data/`, mà repo nộp bài bắt buộc phải **công khai** — nghĩa là dữ liệu thật của khoá học sẽ lên mạng. Vi phạm thẳng điều 2 và điều 3 của quy định bảo mật bên dưới.
-
-Nhóm chỉ cần lấy **đúng một file** từ repo này: `03-ai-spec-template.md`, copy vào repo mình và đặt tên `spec.md`. Mọi thứ còn lại là tài liệu đọc, mở tại đây là đủ.
-
-### Cách đặt tên repo
-
-```
-K4-<mã lớp>-<phòng>-<tên nhóm>
-```
-
-| Ví dụ | Của nhóm nào |
-|---|---|
-| `K4-3A-E403-StudyPulse` | Lớp 3A · phòng E403 · nhóm StudyPulse |
-| `K4-3A-E402-LearnLoop` | Lớp 3A · phòng E402 · nhóm LearnLoop |
-
-**Ba phần đầu bắt buộc đúng.** Phòng là phòng nhóm đang ngồi thi.
-
-**Tên nhóm ở cuối đặt gì cũng được** — viết liền, không dấu, không khoảng trắng.
-
-**Repo phải để công khai.** Thử mở bằng cửa sổ ẩn danh — mở được thì mới đúng. Để riêng tư là giám khảo không chấm được bài.
-
-### Cấu trúc repo
-
-Spec chốt tại hạn chốt spec (xem Lịch); bản hoàn chỉnh trước CP6.
-
-```
-repo/
-├── README.md          ← copy file này, điền bảng thành viên ở đầu
-├── spec.md            ← AI Spec theo 03-ai-spec-template.md
-├── demo-slides.pdf    ← slide 6 trang theo 02-guide.md §5.1
-├── codebase/          ← prototype (ghi rõ phần nào mock)
-├── eval/              ← golden set + bảng kết quả các lượt chạy
-├── validation/        ← nhật ký cho người ngoài dùng thử (R6 — không làm thì trần điểm 92)
-└── reflection/        ← mỗi người 1 file
-```
-
-### README.md của nhóm
-
-Copy nguyên file README này về repo của mình, rồi **điền bảng thành viên ở đầu file**. Không cần viết thêm gì khác.
-
-Mã học viên phải đúng — đây là căn cứ đối chiếu điểm.
-
-## Chấm điểm
-
-Tổng **100 điểm = 25 điểm nộp checkpoint + 67 điểm chấm bài nộp + 8 điểm R6** (cho người ngoài dùng thử). Chi tiết từng ý điểm: `04-rubric.md`.
-
-**25 điểm nộp — mỗi checkpoint 5 điểm (CP1-CP5):** nộp đúng hạn → 5 điểm · nộp muộn → 0 điểm cho mốc đó. **Đội trưởng nộp thay cả nhóm — đây là điểm chung của nhóm, không phải điểm cá nhân.**
-
-**67 điểm chấm + 8 điểm R6 — trên file trong repo, mỗi con điểm trỏ về một chỗ:**
-
-| Khối | Điểm | Chấm trên file nào |
+| Method | Endpoint | Chức năng |
 |---|---|---|
-| R1 · Bằng chứng & impact | 15 | `spec.md` §1-§2 + log khảo sát |
-| R2 · Lát cắt & thiết kế | 15 | `spec.md` §4 |
-| R3 · Chỗ khó & kịch bản rủi ro | 11 | `spec.md` §5-§6 |
-| R4 · Kiểm thử | 15 | `spec.md` §7 + `eval/` |
-| R5 · Prototype chạy được | 8 | `codebase/` + demo |
-| **R6 · Cho người ngoài dùng thử** | **8** | `validation/` |
-| R7 · Quy trình & repo | 3 | cấu trúc repo |
+| `POST` | `/adaptive/lessons/video` | Nạp bài giảng từ link video (YouTube → transcript + timestamp) |
+| `POST` | `/adaptive/lessons/slide` | Nạp bài giảng từ link slide/tài liệu |
+| `POST` | `/adaptive/upload` | Upload `.pdf` / `.pptx` / `.docx` |
+| `GET` | `/adaptive/lessons/{lesson_id}` | Chi tiết lesson, slides, transcript, concepts |
+| `GET` | `/adaptive/knowledge-graph/{lesson_id}` | Nodes + edges để vẽ graph |
+| `GET` | `/adaptive/concepts/by-slide/{n}` | Concept gắn với slide N |
+| `GET` | `/adaptive/concepts/by-time/{seconds}` | Concept tại giây video tương ứng |
+| `POST` | `/api/quiz/generate` | Sinh grounded quiz từ concept + evidence |
+| `POST` | `/adaptive/quiz/answer` | Ghi nhận attempt, cập nhật mastery |
+| `GET` | `/adaptive/recommendation/{student_id}` | Gợi ý prerequisite + source cần ôn |
 
-Ba khối nặng nhất — **R1, R2, R4** — đều nằm trong `spec.md`. Viết spec tử tế là ăn 45 trên 67 điểm.
+Chi tiết request/response: [`BE.md`](BE.md) và Swagger `/docs`.
 
-### R6 · Cho người ngoài dùng thử — 8 điểm
+---
 
-**Không làm thì trần điểm là 92.** Vì 25 + 67 = 92, cộng R6 mới đủ 100.
+## 📊 Kiểm thử & đánh giá
 
-Làm ở **CP5**, lưu trong thư mục `validation/`.
+### Software tests
 
-**Người dùng chê cũng được tính đủ điểm.** Mục đích là xem giải pháp có ăn thua không — ra kết quả nào cũng ghi nhận, miễn là bằng chứng thật. Phát hiện sản phẩm chưa ổn rồi sửa còn dễ ăn điểm hơn, vì có chỗ cụ thể để nói.
+```text
+24/24 pytest passed
+```
 
-**Hai ví dụ thật từ kỳ trước:**
+### AI evaluation — synthetic Golden Set (26 cases)
 
-**Nhóm MeaterBeat** phát hiện học viên non-IT lúng túng không biết bấm nút nào, AI trả lời chậm — tức là **giải pháp chưa ổn**. Họ thêm tooltip hướng dẫn, thêm loading spinner, và giải trình phần độ trễ không sửa được vì phụ thuộc API. **Đủ điểm.**
+| Metric | Kết quả |
+|---|---:|
+| Concept F1 | **1.000** |
+| Relationship F1 | **1.000** |
+| Decision accuracy (GENERATE / DISAMBIGUATE / REFUSE) | **1.000** |
+| False `GENERATE_QUIZ` | **0** |
+| False refusal | **0** |
+| Citation accuracy | **0.692** |
+| Unsupported claim rate | **0.308** |
+| Publishable quizzes | **10** |
+| Critical unsupported-grounded failures | **0 trong các quiz được trả về** (5 ứng viên bị validator giữ lại) |
 
-**Nhóm VLearn Recall** phát hiện đúng như giả định: người ta nhớ chủ đề nhưng không nhớ nằm ở slide hay bài giảng — tức là **giải pháp đi đúng hướng**. Họ giữ nguyên thiết kế source-first và bổ sung thêm câu thử. **Cũng đủ điểm.**
+> ⚠️ **Đọc kết quả một cách trung thực:** đây là kết quả trên **26 case synthetic**, chưa có human-labeled real case. Concept/Relation/Decision đạt cao trên tập synthetic, nhưng **Citation Accuracy 0.692 < quality bar 90%** → kết luận tổng thể vẫn là **INCONCLUSIVE**, chưa đủ điều kiện coi là production-ready. Nhóm ưu tiên chặn critical failure (không generate khi thiếu evidence) hơn là làm đẹp con số.
 
-**Phải có đủ bốn thứ:**
+Báo cáo đầy đủ: [`evals/reports/final_summary.md`](evals/reports/final_summary.md) · [`validation/README.md`](validation/README.md) · [`TEST_CASE_REPORT.md`](TEST_CASE_REPORT.md).
 
-| | |
+### Quality bar đã chốt trước khi chạy baseline
+
+> MVP đạt khi **≥80% case** trong Golden Set đúng expected behavior, **Citation Accuracy ≥90%**, và **không có critical case** nào tạo nội dung được tuyên bố grounded khi source hoàn toàn không hỗ trợ.
+
+---
+
+## 🎥 Cách để README hiển thị video demo
+
+README của GitHub **không render `<iframe>` YouTube** và cũng **không phát video `.mp4` từ đường dẫn tương đối trong repo**. Có 3 cách đã dùng / có thể dùng:
+
+### ✅ Cách 1 — GIF preview đã commit (đang dùng)
+
+README hiện nhúng trực tiếp ảnh động:
+
+```markdown
+![Demo](docs/demo-preview.gif)
+```
+
+GIF nằm trong repo nên **tự động phát trên GitHub, không cần upload ở đâu khác**. Đây là cách ổn định nhất để “khoe” demo ngay đầu README.
+
+### ✅ Cách 2 — Upload video lên GitHub attachment (khuyên dùng cho video đầy đủ)
+
+GitHub hỗ trợ phát video khi video được upload dưới dạng **attachment của Issue / Pull Request / Discussion**:
+
+1. Tạo một **Issue mới** trong repo (có thể để private rồi đóng lại).
+2. Kéo–thả file `video.mp4` (hoặc `docs/demo.mp4`) vào ô soạn comment.
+3. Chờ GitHub upload xong, copy URL dạng:
+   `https://github.com/user-attachments/assets/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`
+4. Dán URL đó vào README. Có 2 cách:
+
+```markdown
+<!-- Cách A: dán URL trần trên một dòng riêng — GitHub tự render video player -->
+https://github.com/user-attachments/assets/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+```html
+<!-- Cách B: dùng thẻ video để kiểm soát kích thước -->
+<video src="https://github.com/user-attachments/assets/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" controls muted playsinline width="100%"></video>
+```
+
+> Mẹo: dùng `controls muted playsinline` để video không tự phát tiếng và chạy được trên mobile.
+
+### ✅ Cách 3 — YouTube + ảnh thumbnail dẫn link
+
+Nếu muốn video dài, chất lượng cao và có thể tua:
+
+1. Upload video lên YouTube (unlisted cũng được).
+2. Lấy ảnh thumbnail: `https://img.youtube.com/vi/<VIDEO_ID>/maxresdefault.jpg`
+3. Chèn ảnh có link trong README:
+
+```markdown
+[![Xem demo Graph4Life](https://img.youtube.com/vi/<VIDEO_ID>/maxresdefault.jpg)](https://www.youtube.com/watch?v=<VIDEO_ID>)
+```
+
+Người xem bấm vào ảnh sẽ mở YouTube. Cách này **nhẹ repo**, không giới hạn dung lượng, nhưng không phát trực tiếp trong README.
+
+> 📌 **Lưu ý dung lượng:** file `video.mp4` gốc nặng ~58 MB. Không nên commit trực tiếp file này lên Git (GitHub cảnh báo >50 MB, chặn >100 MB). Repo đã có bản nén `docs/demo.mp4` (~1.3 MB) và GIF preview (~0.5 MB).
+
+---
+
+## 📌 Trạng thái dự án
+
+| Hạng mục | Trạng thái |
 |---|---|
-| **5 người ngoài nhóm** dùng thử | trong đó **2 người đã khai từ CP1** |
-| **Quote nguyên văn** | chép đúng lời họ nói, kể cả viết sai chính tả |
-| **Bảng nhật ký** | ai thử · giao task gì · kẹt ở đâu · quote · quyết định |
-| **Ít nhất 1 thay đổi** | ghi vào **§9 Changelog** trong `spec.md`. Giữ nguyên thì nói rõ vì sao |
+| Ingestion PDF / PPTX / DOCX / YouTube + timestamp | ✅ Working |
+| Concept extraction, normalization, relationship extraction | ✅ Working |
+| Knowledge Graph + source grounding | ✅ Working |
+| Grounded Quiz + 3-way decision + deterministic validator | ✅ Working |
+| Video ⇄ Graph synchronization (highlight + click-to-seek) | ✅ Working |
+| Quiz → Concept Mastery → prerequisite recommendation | ✅ Working (MVP loop) |
+| 24 software tests | ✅ Passing |
+| AI evaluation trên synthetic Golden Set | ✅ Đã chạy, kết quả trung thực ở trên |
+| Human-labeled real evaluation | ⏳ Đang chuẩn bị annotation |
+| Lecturer Review UI hoàn chỉnh | 🚧 MVP, đang hoàn thiện |
+| Production-scale deployment | ❌ Ngoài phạm vi MVP |
 
-**Cuối bảng viết 4 dòng:** chủ đề lặp nhiều nhất · sẽ sửa gì trước demo · giữ nguyên gì và vì sao · gì để dành sau.
+---
 
-**Quote thế nào mới ăn điểm:**
+## 👥 Đội ngũ
 
-| Chưa đạt | Đạt |
-|---|---|
-| *"Demo này ok rồi đấy"* | *"Mình muốn tìm thông tin về code cho ReAct"* |
+**Lớp 3A · Phòng E402 · Batch 04**
 
-Bên trái là lời khen xã giao. Bên phải là lời người dùng nói **lúc đang cố làm việc** — nhìn vào biết ngay họ vướng ở đâu.
+| Thành viên | Mã học viên | Vai trò | Phụ trách |
+|---|---|---|---|
+| **Nguyễn Đức Anh** | 2A202602508 | Leader · AI & Knowledge Graph | Concept/Relationship Extraction, Knowledge Graph, Source Grounding, Grounded Quiz, prompt, Golden Set, AI Evaluation |
+| **Nguyễn Như Tài** | 2A202602976 | Backend & Data | Ingestion, chunking, source metadata, storage, API, graph persistence, concept ↔ slide/timestamp mapping |
+| **Lò Văn Long** | 2A202602541 | Frontend | Lesson Studio UI, Slide/Video Viewer, Graph visualization, đồng bộ hai chiều, citation, quiz & lecturer review UI |
+| **Nguyễn Công Vinh** | 2A202602519 | Fullstack · Adaptive Learning | Tích hợp FE–BE, concept mastery, prerequisite recommendation, integration/E2E testing |
 
-Muốn có quote như vậy: **giao task rồi ngồi im xem họ làm**, đừng hỏi "sản phẩm này hay không".
+---
 
-Ba điều nên biết trước khi làm:
+## 📚 Tài liệu
 
-- Điểm dựa trên **chuỗi quyết định và bằng chứng**, không dựa trên mức độ hoành tráng của sản phẩm.
-- Kết quả đo **ghi nhận trung thực** — kể cả khi không đạt mục tiêu nhóm tự đặt — vẫn được tính đủ điểm. Số liệu bị chỉnh sửa hoặc che giấu sẽ không được tính.
-- Reflection cá nhân chấm riêng theo rubric của khoá. Điểm vòng demo, chấm chéo trong cụm và thưởng thêm (nếu có) theo thể lệ công bố lúc khai mạc.
+- [`spec.md`](spec.md) — AI Spec đầy đủ: user & job, impact, thiết kế, 4 lớp rủi ro, quality bar, changelog.
+- [`BE.md`](BE.md) — Phạm vi backend và danh sách API.
+- [`TEST_CASE_REPORT.md`](TEST_CASE_REPORT.md) — Báo cáo test case.
+- [`evals/`](evals/README.md) — Framework đánh giá AI và các báo cáo baseline / iteration.
+- [`validation/`](validation/README.md) — Nhật ký validation ingestion, quiz và người dùng.
+- [`postman_collection.json`](postman_collection.json) — Bộ request mẫu cho API.
 
-## Luật chung
+---
 
-1. Prototype có 3 mức **Sketch / Mock / Working** — mức nào cũng bắt buộc **≥1 lời gọi AI chạy thật**. Đây là thứ phải thấy được trong **video thao tác ở CP3**.
-2. **Vibe-coding rule:** dùng AI để build thoải mái, nhưng không giải thích được phần có tên mình thì phần đó 0 điểm (giám khảo hỏi bất kỳ thành viên khi thuyết trình).
-3. **Quality bar** chốt tại hạn chốt spec (21:00 17/9, tại CP4) và giữ nguyên sau đó.
-4. Chỉ dùng dữ liệu trong `data/` hoặc dữ liệu giả tự sinh — không dùng dữ liệu thật của người thật. Không commit API key.
-5. Tuân thủ **quy định bảo mật dữ liệu** bên dưới — đây là điều kiện để được cấp data.
+## 📄 License
 
-## Bảo mật dữ liệu được cung cấp
+Dự án được phát hành dưới giấy phép **MIT License**. Xem [`LICENSE`](LICENSE).
 
-Dữ liệu trong `data/` là dữ liệu thật của khoá học (đã ẩn danh), cấp riêng cho hackathon này. Khi nhận data, nhóm cam kết:
+<div align="center">
 
-1. **Chỉ dùng trong phạm vi hackathon** — cho việc tìm bằng chứng, xây golden set và build prototype. Không dùng cho mục đích khác.
-2. **Không chia sẻ ra ngoài khoá học** — không đăng lên mạng xã hội, không gửi cho người ngoài, không đưa vào bất kỳ dataset hay repo công khai nào.
-3. **Không commit data pack vào repo nộp bài** — repo nhóm chỉ chứa trích dẫn ngắn để minh hoạ (vài dòng); golden set trích từ data ghi rõ mã đoạn/mã hội thoại thay vì dán nguyên văn dài.
-4. **Cẩn trọng khi đưa data vào công cụ ngoài** — chỉ đưa phần tối thiểu cần cho việc đang làm; lưu ý API/công cụ free tier có thể dùng dữ liệu để huấn luyện (xem `02-guide.md` §3.4).
-5. **Không cố suy ngược danh tính** từ dữ liệu đã ẩn danh (`S####`, `T#####`, `D####`, `[HV]`, [học viên]). Riêng `discord-pack/`: người trong đó là **bạn cùng khoá** — tuyệt đối không đoán/hỏi "tin này của ai"; trích dẫn tối đa 2 câu mỗi ví dụ (xem `data/discord-pack/README.md`).
-6. Sau sự kiện, **xoá các bản sao data pack** khỏi máy cá nhân và các công cụ đã upload nếu ban tổ chức yêu cầu.
+**Graph4Life — học đúng chỗ đang hổng, hiểu đúng nguồn kiến thức.**
 
-Vi phạm được xử lý theo quy định của khoá và có thể ảnh hưởng trực tiếp đến điểm của nhóm.
+⭐ Nếu thấy dự án thú vị, hãy để lại một ngôi sao!
+
+</div>
